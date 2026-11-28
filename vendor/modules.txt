@@ -1,4 +1,4 @@
-# code.cloudfoundry.org/clock v1.97.0
+# code.cloudfoundry.org/clock v1.98.0
 ## explicit; go 1.26.0
 # code.cloudfoundry.org/tlsconfig v0.69.0
 ## explicit; go 1.26.0
@@ -6,7 +6,7 @@ code.cloudfoundry.org/tlsconfig
 # github.com/bmatcuk/doublestar v1.3.4
 ## explicit; go 1.12
 github.com/bmatcuk/doublestar
-# github.com/cloudfoundry/bosh-utils v0.0.676
+# github.com/cloudfoundry/bosh-utils v0.0.678
 ## explicit; go 1.26.11
 github.com/cloudfoundry/bosh-utils/crypto
 github.com/cloudfoundry/bosh-utils/errors
@@ -92,8 +92,6 @@ github.com/onsi/gomega/matchers/support/goraph/edge
 github.com/onsi/gomega/matchers/support/goraph/node
 github.com/onsi/gomega/matchers/support/goraph/util
 github.com/onsi/gomega/types
-# go.step.sm/crypto v0.92.1
-## explicit; go 1.26.0
 # go.yaml.in/yaml/v3 v3.0.6
 ## explicit; go 1.16
 go.yaml.in/yaml/v3
