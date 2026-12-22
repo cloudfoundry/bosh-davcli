@@ -5,9 +5,17 @@ on:
   pull_request:
 jobs:
   lint: # <- name
+    name: lint (${{ matrix.os }}${{ matrix.goarch != 'native' && format(', {0}', matrix.goarch) || '' }})
     strategy:
+      fail-fast: false
       matrix:
         os: [macos-latest, windows-latest, ubuntu-latest]
+        goarch: [native, arm64]
+        exclude:
+          - os: macos-latest
+            goarch: arm64
+          - os: windows-latest
+            goarch: arm64
     runs-on: ${{ matrix.os }}
     steps:
     - uses: actions/checkout@v7
@@ -15,11 +23,19 @@ jobs:
       with:
         go-version-file: go.mod
     - uses: golangci/golangci-lint-action@v9
+      env:
+        GOARCH: ${{ matrix.goarch != 'native' && matrix.goarch || '' }}
+    - run: go build ./...
+      if: runner.os == 'Linux'
+      env:
+        CGO_ENABLED: "0"
+        GOARCH: ${{ matrix.goarch != 'native' && matrix.goarch || '' }}
 
   test-unit: # <- name
     strategy:
+      fail-fast: false
       matrix:
-        os: [macos-latest, ubuntu-latest] # TODO: windows-latest
+        os: [macos-latest, ubuntu-latest, ubuntu-24.04-arm] # TODO: windows-latest
     runs-on: ${{ matrix.os }}
     steps:
     - uses: actions/checkout@v7
