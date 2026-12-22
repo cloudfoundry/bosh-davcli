@@ -17,7 +17,7 @@ gvt update github.com/cloudfoundry/bosh-utils
 You can run the unit test with `ginkgo` as follows.
 
 ```
-ginkgo -r -race -progress -mod vendor .
+ginkgo -r -race -mod vendor .
 ```
 
 # Pre-signed URLs
