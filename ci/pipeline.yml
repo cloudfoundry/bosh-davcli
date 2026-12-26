@@ -33,6 +33,13 @@ jobs:
           params:
             GOOS: linux
             GOARCH: amd64
+        - task: build-linux-arm64
+          image: s3cli-image
+          file: davcli-src/ci/tasks/build.yml
+          output_mapping: { out: out-linux-arm64 }
+          params:
+            GOOS: linux
+            GOARCH: arm64
         - task: build-linux-ppc64le
           image: s3cli-image
           file: davcli-src/ci/tasks/build.yml
@@ -50,6 +57,8 @@ jobs:
       - in_parallel:
         - put: release-bucket-linux
           params: {file: out-linux/davcli-*-linux-amd64}
+        - put: release-bucket-linux-arm64
+          params: {file: out-linux-arm64/davcli-*-linux-arm64}
         - put: release-bucket-linux-ppc64le
           params: {file: out-linux-ppc64le/davcli-*-linux-ppc64le}
         - put: release-bucket-windows
@@ -117,6 +126,14 @@ resources:
     type: s3
     source:
       regexp: davcli-(.*)-linux-amd64
+      bucket: bosh-davcli-artifacts
+      access_key_id: ((bosh_davcli_pipeline.username))
+      secret_access_key: ((bosh_davcli_pipeline.password))
+
+  - name: release-bucket-linux-arm64
+    type: s3
+    source:
+      regexp: davcli-(.*)-linux-arm64
       bucket: bosh-davcli-artifacts
       access_key_id: ((bosh_davcli_pipeline.username))
       secret_access_key: ((bosh_davcli_pipeline.password))
