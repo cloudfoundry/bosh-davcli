@@ -16,7 +16,7 @@ github.com/cloudfoundry/bosh-utils/uuid
 # github.com/cloudfoundry/go-socks5 v0.0.0-20250423223041-4ad5fea42851
 ## explicit; go 1.21.0
 github.com/cloudfoundry/go-socks5
-# github.com/cloudfoundry/socks5-proxy v0.2.202
+# github.com/cloudfoundry/socks5-proxy v0.2.203
 ## explicit; go 1.26.12
 github.com/cloudfoundry/socks5-proxy
 # github.com/fsnotify/fsnotify v1.10.1
@@ -76,8 +76,8 @@ github.com/onsi/ginkgo/reporters/stenographer
 github.com/onsi/ginkgo/reporters/stenographer/support/go-colorable
 github.com/onsi/ginkgo/reporters/stenographer/support/go-isatty
 github.com/onsi/ginkgo/types
-# github.com/onsi/gomega v1.47.2
-## explicit; go 1.26.7
+# github.com/onsi/gomega v1.47.8
+## explicit; go 1.26.0
 github.com/onsi/gomega
 github.com/onsi/gomega/format
 github.com/onsi/gomega/ghttp
